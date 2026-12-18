@@ -1,9 +1,9 @@
 package com.connectivity.command;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.IntegerArgument;
 
 /**
  * Print out total network stats
@@ -29,8 +29,8 @@ public class CommandNetworkStatsClientFake implements IMCOPCommand
     {
         return
           IMCCommand.newLiteral(getName())
-            .then(IMCCommand.newArgument("minutes", IntegerArgumentType.integer(1, 400))
+              .then(IMCCommand.newArgument("minutes", IntegerArgument.integer(1, 400))
               .executes(this::onExecute)
-              .then(IMCCommand.newArgument("index", IntegerArgumentType.integer(0, 400)).executes(this::onExecute))).executes(this::onExecute);
+                  .then(IMCCommand.newArgument("index", IntegerArgument.integer(0, 400)).executes(this::onExecute))).executes(this::onExecute);
     }
 }

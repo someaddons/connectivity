@@ -1,10 +1,10 @@
 package com.connectivity.command;
 
 import com.connectivity.networkstats.NetworkStatGatherer;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.StringArgument;
 
 /**
  * Print the biggest packet of a given type
@@ -32,7 +32,7 @@ public class CommandNetworkStatsPrintPacket implements IMCOPCommand
     {
         return
           IMCCommand.newLiteral(getName())
-            .then(IMCCommand.newArgument("name", StringArgumentType.word())
+              .then(IMCCommand.newArgument("name", StringArgument.word())
               .executes(this::executeWithMinutes));
     }
 
@@ -43,7 +43,7 @@ public class CommandNetworkStatsPrintPacket implements IMCOPCommand
         {
             return 0;
         }
-        NetworkStatGatherer.printPacketsFittingName(source, StringArgumentType.getString(context, "name"));
+        NetworkStatGatherer.printPacketsFittingName(source, StringArgument.getString(context, "name"));
 
         return 0;
     }

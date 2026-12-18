@@ -1,10 +1,10 @@
 package com.connectivity.command;
 
 import com.connectivity.networkstats.NetworkStatGatherer;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.IntegerArgument;
 
 /**
  * Print out total network stats
@@ -32,9 +32,9 @@ public class CommandNetworkStatsTotal implements IMCOPCommand
     {
         return
           IMCCommand.newLiteral(getName())
-            .then(IMCCommand.newArgument("minutes", IntegerArgumentType.integer(1, 400))
+              .then(IMCCommand.newArgument("minutes", IntegerArgument.integer(1, 400))
               .executes(this::executeWithMinutes)
-              .then(IMCCommand.newArgument("index", IntegerArgumentType.integer(0, 400)).executes(this::executeWithMinutesandIndex)))
+                  .then(IMCCommand.newArgument("index", IntegerArgument.integer(1, 400)).executes(this::executeWithMinutesandIndex)))
             .executes(this::checkPreConditionAndExecute);
     }
 
@@ -45,7 +45,7 @@ public class CommandNetworkStatsTotal implements IMCOPCommand
         {
             return 0;
         }
-        NetworkStatGatherer.reportStatsSummary(source, IntegerArgumentType.getInteger(context, "minutes"), 0);
+        NetworkStatGatherer.reportStatsSummary(source, IntegerArgument.getInteger(context, "minutes"), 0);
 
         return 0;
     }
@@ -57,7 +57,7 @@ public class CommandNetworkStatsTotal implements IMCOPCommand
         {
             return 0;
         }
-        NetworkStatGatherer.reportStatsSummary(source, IntegerArgumentType.getInteger(context, "minutes"), IntegerArgumentType.getInteger(context, "index"));
+        NetworkStatGatherer.reportStatsSummary(source, IntegerArgument.getInteger(context, "minutes"), IntegerArgument.getInteger(context, "index"));
 
         return 0;
     }

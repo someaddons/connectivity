@@ -3,12 +3,12 @@ package com.connectivity.command;
 import com.connectivity.Connectivity;
 import com.connectivity.networkstats.NetworkStatGatherer;
 import com.mojang.authlib.GameProfile;
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.GameProfileArgument;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.server.players.NameAndId;
 
 import java.util.ArrayList;
@@ -51,9 +51,9 @@ public class CommandNetworkStatsSinglePlayer implements IMCOPCommand
         return
           IMCCommand.newLiteral(getName())
             .then(IMCCommand.newArgument("player", GameProfileArgument.gameProfile()).executes(this::checkPreConditionAndExecute)
-              .then(IMCCommand.newArgument("minutes", IntegerArgumentType.integer(1, 400))
+                .then(IMCCommand.newArgument("minutes", IntegerArgument.integer(1, 400))
                 .executes(this::executeWithMinutes)
-                .then(IMCCommand.newArgument("index", IntegerArgumentType.integer(0, 400)).executes(this::executeWithMinutesandIndex))));
+                    .then(IMCCommand.newArgument("index", IntegerArgument.integer(1, 400)).executes(this::executeWithMinutesandIndex))));
     }
 
     private int executeWithMinutes(final CommandContext<CommandSourceStack> context)
@@ -76,7 +76,7 @@ public class CommandNetworkStatsSinglePlayer implements IMCOPCommand
 
         NetworkStatGatherer.reportPlayerSummary(source,
           context.getSource().getServer().getPlayerList().getPlayer(profiles.iterator().next().id()),
-          IntegerArgumentType.getInteger(context, "minutes"),
+            IntegerArgument.getInteger(context, "minutes"),
           0);
 
         return 0;
@@ -102,8 +102,8 @@ public class CommandNetworkStatsSinglePlayer implements IMCOPCommand
 
         NetworkStatGatherer.reportPlayerSummary(source,
           context.getSource().getServer().getPlayerList().getPlayer(profiles.iterator().next().id()),
-          IntegerArgumentType.getInteger(context, "minutes"),
-          IntegerArgumentType.getInteger(context, "index"));
+            IntegerArgument.getInteger(context, "minutes"),
+            IntegerArgument.getInteger(context, "index"));
 
         return 0;
     }
